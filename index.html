@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mr Dil POS Public</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f3; --surface:#ffffff; --surface2:#eef2ee; --ink:#14201a; --muted:#6b7a70; --line:#dde5de;
+  --accent:#0f766e; --accent-ink:#fff; --accent-soft:#e6f4f1; --amber:#b45309; --amber-soft:#fef3c7;
+  --red:#dc2626; --red-soft:#fef2f2; --green:#15803d; --radius:14px;
+  --shadow:0 4px 24px rgba(20,32,26,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1512; --surface:#18211c; --surface2:#1f2a23; --ink:#e8efe9; --muted:#9aaca0; --line:#2a3a30; --accent:#2dd4bf; --accent-ink:#06201b; --accent-soft:#12332e; --amber-soft:#3a2e12; --red-soft:#3a1a1a; --shadow:0 4px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit;min-height:44px}
+button{cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0 10px}
+.shopblock{display:flex;gap:12px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:20px;flex-shrink:0}
+.shopname{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.shopsub{font-size:13px;color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.pill.warn{background:var(--amber-soft);border-color:#fde68a;color:var(--amber)}
+.pill.good{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:8px 0 14px}
+.notice p{margin:0;font-size:13.5px;color:var(--muted);max-width:720px}
+.notice strong{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;min-height:44px}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-color-scheme: dark){ .tab.active{background:var(--accent);color:#06201b;border-color:var(--accent)} }
+.view{display:none}.view.active{display:block}
+.grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.card h3{margin:0 0 8px;font-size:15px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+label{font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.btn{border:none;border-radius:11px;padding:11px 16px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn-wa{background:#22c55e;color:#fff}
+.btn-danger{background:var(--red-soft);color:var(--red);border:1px solid #fecaca}
+.btn-sm{min-height:38px;padding:7px 12px;font-size:13px;border-radius:9px}
+.searchbar{display:flex;gap:8px;margin-bottom:12px}
+.searchbar input{flex:1}
+.prodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.prod{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--surface);text-align:left;width:100%}
+.prod:hover{border-color:var(--accent)}
+.prod b{display:block;font-size:14px;line-height:1.3}
+.prod .code{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.prod .price{font-weight:800;margin-top:6px}
+.prod .stock{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.badge-low{background:var(--red-soft);color:var(--red)}
+.badge-ok{background:var(--accent-soft);color:var(--accent)}
+.cartline{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.cartline-top{display:flex;justify-content:space-between;gap:8px}
+.cartline-top b{font-size:14px}
+.cartinputs{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-top:8px;align-items:end}
+@media(max-width:480px){.cartinputs{grid-template-columns:1fr 1fr}}
+.cartinputs label{margin-bottom:2px;font-size:11px}
+.cartinputs input{padding:8px;min-height:40px}
+.totals{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;font-size:14px}
+.totals div{display:flex;justify-content:space-between;padding:3px 0}
+.totals .grand{font-size:18px;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.totals .profit{color:var(--green);font-weight:700}
+.empty{border:1.5px dashed var(--line);border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{color:var(--ink);display:block;font-size:15px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:680px){ .tablewrap{overflow:visible} table,thead,tbody,tr,th,td{display:block;width:100%} thead{display:none} tr{border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:10px;background:var(--surface)} td{border:none;padding:5px 6px} td::before{content:attr(data-l);font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);display:block} }
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;margin-top:2px}
+.stat small{color:var(--muted);font-size:12.5px}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.codebox{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:"JetBrains Mono",monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;min-height:120px}
+.msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:14px}
+.msg.bot{background:var(--surface2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--accent);color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;min-height:38px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px;z-index:50}
+.modal.open{display:grid}
+.sheet{background:var(--surface);color:var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.sheet h2{margin-top:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:999px;font-size:13.5px;font-weight:700;display:none;z-index:60;max-width:92vw;text-align:center}
+.toast.show{display:block}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kv div{background:var(--surface2);border-radius:10px;padding:10px}
+.kv b{display:block;font-size:13px}.kv span{font-size:12px;color:var(--muted)}
+.badge-paid{background:var(--accent-soft);color:var(--accent)}
+.badge-partial{background:var(--amber-soft);color:var(--amber)}
+.badge-credit{background:var(--red-soft);color:var(--red)}
+.paymethods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.payopt{border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 12px;text-align:left;font-weight:800;font-size:13.5px;min-height:44px}
+.payopt small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
+.payopt.active{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.paybox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface2)}
+.paybox p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.payhist{font-size:13px;margin-top:8px}
+.payhist div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.payhist div:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="shopblock">
+      <div class="avatar" id="avatarLetter">M</div>
+      <div>
+        <div class="shopname" id="shopNameDisplay">My Shop</div>
+        <div class="shopsub" id="shopSubDisplay">Set up your shop in My Shop — then start selling</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="pillItems">0 items</span>
+      <span class="pill" id="pillCustomers">0 customers</span>
+      <span class="pill warn" id="pillLow">0 low stock</span>
+      <span class="pill good" id="pillToday">Today Rs. 0</span>
+      <span class="pill" id="pillSync">Sheet: Not connected</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    <p><strong>Public link version — anyone can use it.</strong> Open this page in any browser, add your own shop name, items and customers, and start billing. Paste your Google Apps Script Web App URL once in <strong>My Shop</strong> and every item, customer and bill auto-syncs to your Google Sheet — no manual CSV step. Your setup stays yours, nobody else's shop data is shown here.</p>
+    <button class="btn btn-dark btn-sm" onclick="go('settings')">Set up auto-sync →</button>
+  </div>
+
+  <nav class="tabs" aria-label="POS sections">
+    <button class="tab active" data-tab="sell" onclick="go('sell')">🛒 Sell</button>
+    <button class="tab" data-tab="dashboard" onclick="go('dashboard')">Overview</button>
+    <button class="tab" data-tab="items" onclick="go('items')">Items</button>
+    <button class="tab" data-tab="customers" onclick="go('customers')">Customers</button>
+    <button class="tab" data-tab="invoices" onclick="go('invoices')">Invoices</button>
+    <button class="tab" data-tab="ask" onclick="go('ask')">Ask POS</button>
+    <button class="tab" data-tab="settings" onclick="go('settings')">My Shop &amp; Settings</button>
+  </nav>
+
+  <!-- SELL -->
+  <section class="view active" id="view-sell">
+    <div class="grid2">
+      <div class="card">
+        <h2>Sell — tap an item to add it to the bill</h2>
+        <p class="sub">Price and quantity can be typed and changed inside the bill. The item's saved price in Items does not change.</p>
+        <div class="searchbar"><input id="prodSearch" placeholder="Search items by name or code…" oninput="renderProducts()"><button class="btn btn-ghost btn-sm" onclick="go('items')">+ Add item</button></div>
+        <div id="prodGrid" class="prodgrid"></div>
+        <div id="prodEmpty" class="empty"><b>No items yet</b>Add your first item in the Items tab — name, cost price, selling price and stock — and it will appear here ready to sell.</div>
+      </div>
+      <div class="card">
+        <h2>Current bill</h2>
+        <p class="sub" id="billMeta">Invoice will be created on checkout</p>
+        <label for="billCustomer">Customer</label>
+        <select id="billCustomer" style="margin-bottom:12px"><option value="">Walk-in customer</option></select>
+        <div id="cartList"></div>
+        <div id="cartEmpty" class="empty"><b>Bill is empty</b>Tap an item on the left to add it here.</div>
+        <div style="margin-top:12px"><label for="discountInput">Discount (Rs.)</label><input id="discountInput" type="number" min="0" value="0" oninput="renderCart()"></div>
+
+        <div style="margin-top:14px">
+          <label>Payment method</label>
+          <div class="paymethods" role="group" aria-label="Payment method">
+            <button type="button" class="payopt active" data-pay="Cash" onclick="setPayMethod('Cash')">Cash<small>Paid in full in cash</small></button>
+            <button type="button" class="payopt" data-pay="Cheque" onclick="setPayMethod('Cheque')">Cheque<small>Paid in full by cheque</small></button>
+            <button type="button" class="payopt" data-pay="Cash + Cheque" onclick="setPayMethod('Cash + Cheque')">Cash + Cheque<small>Split — part cash, part cheque</small></button>
+            <button type="button" class="payopt" data-pay="Credit" onclick="setPayMethod('Credit')">Credit<small>Full credit or part-paid + credit</small></button>
+          </div>
+          <input type="hidden" id="payMethod" value="Cash">
+
+          <div class="paybox" id="payCashBox">
+            <p>Leave blank to take the full total in cash, or type what the customer handed over to see the change.</p>
+            <label for="payCashPaid">Cash paid (Rs.)</label>
+            <input id="payCashPaid" type="number" min="0" placeholder="Full total" oninput="renderCart()">
+          </div>
+
+          <div class="paybox" id="payChequeBox" style="display:none">
+            <p>Leave blank to take the full total by cheque. Cheque details below are optional.</p>
+            <label for="payChequeAmt">Cheque amount (Rs.)</label>
+            <input id="payChequeAmt" type="number" min="0" placeholder="Full total" oninput="renderCart()">
+          </div>
+
+          <div class="paybox" id="paySplitBox" style="display:none">
+            <p>Type both parts — they should add up to the bill total. Cheque details below are optional.</p>
+            <div class="row">
+              <div><label for="paySplitCash">Cash part (Rs.)</label><input id="paySplitCash" type="number" min="0" placeholder="0" oninput="renderCart()"></div>
+              <div><label for="paySplitCheque">Cheque part (Rs.)</label><input id="paySplitCheque" type="number" min="0" placeholder="0" oninput="renderCart()"></div>
+            </div>
+          </div>
+
+          <div class="paybox" id="payCreditBox" style="display:none">
+            <p><strong style="color:var(--ink)">Credit bill.</strong> Leave “Paid now” at 0 for full credit, or type a part payment — the rest stays as an outstanding balance on this invoice. Record instalments later from the Invoices tab until it is Paid.</p>
+            <label for="payCreditPaid">Paid now (Rs.) — 0 = full credit</label>
+            <input id="payCreditPaid" type="number" min="0" value="0" oninput="renderCart()">
+          </div>
+
+          <div class="paybox" id="chequeDetailsBox" style="display:none">
+            <p>Cheque details — <strong style="color:var(--ink)">all optional</strong>. Fill in only what you have.</p>
+            <div class="row3">
+              <div><label for="chequeNo">Cheque no. (optional)</label><input id="chequeNo" placeholder="e.g. 012345"></div>
+              <div><label for="chequeBank">Bank (optional)</label><input id="chequeBank" placeholder="e.g. BOC"></div>
+              <div><label for="chequeDate">Cheque date (optional)</label><input id="chequeDate" type="date"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div><span>Subtotal</span><span id="tSub">Rs. 0</span></div>
+          <div><span>Discount</span><span id="tDisc">− Rs. 0</span></div>
+          <div class="profit"><span>Profit on this bill</span><span id="tProfit">Rs. 0</span></div>
+          <div class="grand"><span>Total</span><span id="tTotal">Rs. 0</span></div>
+          <div><span>Paid now</span><span id="tPaid">Rs. 0</span></div>
+          <div><span id="tChangeLabel">Change to give</span><span id="tChange">Rs. 0</span></div>
+          <div><span>Payment status</span><span id="tPayStatus"><span class="badge badge-paid">Paid</span></span></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="checkout()">Checkout &amp; create invoice →</button>
+        <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="clearCart()">Clear bill</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="view-dashboard">
+    <div class="stats">
+      <div class="stat"><span>Total sales (all time)</span><b id="stSales">Rs. 0</b><small id="stSalesN">0 invoices</small></div>
+      <div class="stat"><span>Total profit</span><b id="stProfit">Rs. 0</b><small>No VAT — profit = selling − cost</small></div>
+      <div class="stat"><span>Items in stock</span><b id="stItems">0</b><small id="stStockVal">Stock value Rs. 0</small></div>
+      <div class="stat"><span>Low stock (&lt; <span id="stThresh">10</span>)</span><b id="stLow">0</b><small>WhatsApp alert ready in Items</small></div>
+    </div>
+    <div class="card mb" id="creditCard">
+      <h2>Credit outstanding</h2>
+      <p class="sub" style="margin-bottom:6px">Money still owed on credit bills. Record an instalment from the Invoices tab and the balance drops until the bill is Paid.</p>
+      <div style="font-size:22px;font-weight:800" id="stOutstanding">Rs. 0</div>
+      <div class="sub" style="margin:2px 0 0" id="stOutstandingN">No unpaid credit bills</div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Recent invoices</h2><p class="sub">Latest bills from this device session</p><div id="dashRecent"></div></div>
+      <div class="card"><h2>Low stock — needs reordering</h2><p class="sub">Every item below your alert level, in one place</p><div id="dashLow"></div>
+        <button class="btn btn-wa mt" onclick="sendWhatsAppAlert()">💬 Send WhatsApp stock alert</button>
+        <p class="sub" style="margin-top:8px" id="waHint">Add your WhatsApp number in My Shop to send alerts to yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ITEMS -->
+  <section class="view" id="view-items">
+    <div class="grid2">
+      <div class="card">
+        <h2 id="itemFormTitle">Add an item</h2>
+        <p class="sub">This is your Items list — the same list that appears in Sell.</p>
+        <input type="hidden" id="itemEditId">
+        <div class="row"><div><label>Item code</label><input id="fCode" placeholder="e.g. ITM-001"></div><div><label>Item name *</label><input id="fName" placeholder="e.g. Nelum Oil 1L"></div></div>
+        <div class="row3" style="margin-top:10px">
+          <div><label>Cost price (Rs.)</label><input id="fCost" type="number" min="0" placeholder="0"></div>
+          <div><label>Selling price (Rs.) *</label><input id="fPrice" type="number" min="0" placeholder="0"></div>
+          <div><label>Stock *</label><input id="fStock" type="number" min="0" placeholder="0"></div>
+        </div>
+        <div class="flex mt"><button class="btn btn-primary" onclick="saveItem()">Save item</button><button class="btn btn-ghost" onclick="resetItemForm()">Cancel / clear</button></div>
+        <p class="sub mt">Stock below <b id="threshLabel">10</b> is flagged low and included in the WhatsApp alert.</p>
+      </div>
+      <div class="card">
+        <h2>Stock alert</h2>
+        <p class="sub">When any item falls below your alert level, send one WhatsApp message listing all of them.</p>
+        <div id="lowList"></div>
+        <button class="btn btn-wa mt" onclick="sendWhatsAppAlert()">💬 Send WhatsApp alert now</button>
+        <div class="flex mt"><button class="btn btn-ghost btn-sm" onclick="downloadCSV('items')">⬇ Items CSV</button><button class="btn btn-ghost btn-sm" onclick="downloadBackup()">⬇ Backup (JSON)</button></div>
+      </div>
+    </div>
+    <div class="card mt"><h2>All items</h2><p class="sub" id="itemsCount"></p><div class="tablewrap"><table><thead><tr><th>Code</th><th>Item</th><th>Cost</th><th>Selling</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody id="itemsBody"></tbody></table></div><div id="itemsEmpty" class="empty"><b>No items yet</b>Use the form above to add your first item.</div></div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section class="view" id="view-customers">
+    <div class="grid2">
+      <div class="card"><h2>Add a customer</h2><p class="sub">Customers you sell to. Pick one on the bill so sales are recorded against them.</p>
+        <input type="hidden" id="custEditId">
+        <div><label>Customer name *</label><input id="cName" placeholder="Full name"></div>
+        <div class="row" style="margin-top:10px"><div><label>Phone</label><input id="cPhone" placeholder="07x xxx xxxx"></div><div><label>Area / Address</label><input id="cAddr" placeholder="Town or address"></div></div>
+        <div class="flex mt"><button class="btn btn-primary" onclick="saveCustomer()">Save customer</button><button class="btn btn-ghost" onclick="resetCustForm()">Clear</button></div>
+      </div>
+      <div class="card"><h2>Your customers</h2><p class="sub" id="custCount"></p><div id="custList"></div><div id="custEmpty" class="empty"><b>No customers yet</b>Add a customer and they will be selectable on every bill.</div></div>
+    </div>
+  </section>
+
+  <!-- INVOICES -->
+  <section class="view" id="view-invoices">
+    <div class="card"><h2>Invoices &amp; sales</h2><p class="sub">Every checkout creates an invoice here and in the Profit summary. Stock is reduced automatically. Credit bills show their outstanding balance — tap <b>Add payment</b> to record an instalment, and <b>PDF</b> to download the bill.</p>
+      <div class="flex mb"><button class="btn btn-ghost btn-sm" onclick="downloadCSV('sales')">⬇ Sales CSV</button><button class="btn btn-ghost btn-sm" onclick="downloadCSV('profit')">⬇ Profit CSV</button></div>
+      <div id="invList"></div><div id="invEmpty" class="empty"><b>No invoices yet</b>Complete a checkout in Sell and the invoice will appear here.</div>
+    </div>
+  </section>
+
+  <!-- ASK POS -->
+  <section class="view" id="view-ask">
+    <div class="card" style="max-width:760px;margin:0 auto">
+      <h2>Ask POS — questions about your data</h2>
+      <p class="sub">Ask in plain words. Answers come from the items, invoices and customers on this page right now.</p>
+      <div class="chips">
+        <button class="chip" onclick="askPreset('Which item has the highest sales?')">Highest sales item</button>
+        <button class="chip" onclick="askPreset('What is today\'s profit?')">Today's profit</button>
+        <button class="chip" onclick="askPreset('Which items are low in stock?')">Low stock items</button>
+        <button class="chip" onclick="askPreset('Who is my top customer this month?')">Top customer</button>
+        <button class="chip" onclick="askPreset('What are my total sales?')">Total sales</button>
+        <button class="chip" onclick="askPreset('How much credit is outstanding?')">Outstanding credit</button>
+      </div>
+      <div class="chatlog" id="chatLog"><div class="msg bot">Hi — ask me things like “Which item has the highest sales?”, “What is today's profit?” or “Which items are low in stock?” Once you add items and complete bills, I'll answer from your real numbers.</div></div>
+      <div class="searchbar"><input id="askInput" placeholder="Ask about sales, profit, stock, customers…" onkeydown="if(event.key==='Enter')askBot()"><button class="btn btn-primary" onclick="askBot()">Ask</button></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="grid2">
+      <div class="card">
+        <h2>My Shop — your details</h2>
+        <p class="sub">These appear on your invoices. Every person who opens this link sets up their own shop here.</p>
+        <div><label>Shop name</label><input id="sShopName" placeholder="e.g. Mr.Dil" oninput="saveShop()"></div>
+        <div class="row" style="margin-top:10px"><div><label>Your phone</label><input id="sPhone" placeholder="07x xxx xxxx" oninput="saveShop()"></div><div><label>Currency label</label><input id="sCurrency" value="Rs." oninput="saveShop()"></div></div>
+        <div style="margin-top:10px"><label>Shop address</label><input id="sAddress" placeholder="Address shown on invoice" oninput="saveShop()"></div>
+        <h3 class="mt">WhatsApp stock alerts</h3>
+        <p class="sub">Get alerted when stock falls low. The alert button opens WhatsApp with the full low-stock list ready to send.</p>
+        <div class="row"><div><label>WhatsApp number (with country code)</label><input id="sWhats" placeholder="e.g. 9477xxxxxxx" oninput="saveShop()"></div><div><label>Alert when stock below</label><input id="sThresh" type="number" min="1" value="10" oninput="saveShop()"></div></div>
+        <h3 class="mt">Rep location (check-in)</h3>
+        <p class="sub">Your rep taps check-in from their phone browser — their place and time are recorded below so you can see where they last checked in. This is check-in only, not continuous tracking.</p>
+        <div class="flex"><button class="btn btn-dark" onclick="repCheckIn()">📍 Check in here now</button><span class="sub" id="repStatus" style="margin:0">No check-in yet</span></div>
+        <div id="repList" class="mt"></div>
+      </div>
+      <div>
+        <div class="card">
+          <h2>Your Google Sheet — auto-update</h2>
+          <p class="sub">Your Sheet auto-updates the moment you add an item, add a customer, or make a sale. No CSV download, no manual copy. Set it up once with the steps below, paste the Web App URL, and every change syncs on its own.</p>
+          <div class="kv mb">
+            <div><b>Items</b><span>Code · Item · Cost · Price · Stock</span></div>
+            <div><b>Customers</b><span>Name · Phone · Address</span></div>
+            <div><b>Sales</b><span>Invoice · Date · Customer · Total · Payment · Paid · Balance · Status</span></div>
+            <div><b>Profit</b><span>Invoice · Date · Profit</span></div>
+          </div>
+
+          <div style="background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+              <div>
+                <div style="font-weight:800;font-size:14px" id="syncStatusText">Sheet sync: Not connected</div>
+                <div class="sub" style="margin:2px 0 0" id="syncLastText">Last sync: Never — paste your Web App URL below to start auto-sync.</div>
+              </div>
+              <span class="pill" id="syncPendingPill" style="display:none">0 pending</span>
+            </div>
+            <div class="flex mt">
+              <button class="btn btn-primary btn-sm" onclick="testSyncConnection()">Test connection</button>
+              <button class="btn btn-dark btn-sm" onclick="syncAllNow()">Sync all now</button>
+              <button class="btn btn-ghost btn-sm" onclick="openSheet()">Open my Google Sheet ↗</button>
+            </div>
+            <p class="sub" style="margin:8px 0 0" id="syncHint">When connected, adding / editing / deleting an item or customer and every checkout will write to the Sheet automatically in the background.</p>
+          </div>
+
+          <label>Google Sheet ID or full Sheet link (to open your Sheet)</label>
+          <input id="sSheet" placeholder="Paste Sheet ID or https://docs.google.com/spreadsheets/d/…" oninput="saveShop()">
+
+          <div style="margin-top:12px">
+            <label>Apps Script Web App URL — paste once for auto-sync *</label>
+            <input id="sSheetUrl" placeholder="https://script.google.com/macros/s/AKfycb…/exec" oninput="saveShop()">
+            <p class="sub" style="margin-top:6px">This is the URL you get after deploying the Apps Script below as a Web app. The POS sends every change to this URL, and the script writes it into your Sheet.</p>
+          </div>
+
+          <h3 class="mt">Set up auto-sync — once only (about 3 minutes)</h3>
+          <ol style="margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.65">
+            <li>Create a new Google Sheet (any name, e.g. “My Shop POS”).</li>
+            <li>In that Sheet, open <b>Extensions → Apps Script</b>, delete any code there, then paste the script below (use <b>Copy Apps Script</b>).</li>
+            <li>Click <b>Deploy → New deployment → Web app</b>. Set <i>Execute as: Me</i> and <i>Who has access: Anyone</i>, then Deploy and allow the permissions.</li>
+            <li>Copy the Web App URL that ends in <b>/exec</b> and paste it in the field above. Then tap <b>Test connection</b> — the script creates the Items, Customers, Sales and Profit tabs automatically.</li>
+            <li>Done. Add an item or make a bill and check your Sheet — it will already be there. If you update the script later, create a <b>New deployment</b> and paste the new URL.</li>
+          </ol>
+
+          <div class="flex">
+            <button class="btn btn-primary btn-sm" onclick="copyScript()">Copy Apps Script for sync</button>
+          </div>
+          <p class="sub mt" id="sheetStatus">No Sheet connected yet. Paste your Sheet link above to open it, and your Web App URL to turn on auto-sync.</p>
+          <div class="codebox" id="scriptBox">/* Mr Dil POS — Auto Sync for Google Sheets
+   Paste in your Sheet: Extensions → Apps Script
+   Then: Deploy → New deployment → Web app
+   Execute as: Me · Who has access: Anyone
+   Copy the /exec URL into the POS Settings. */
+
+var HEADERS = {
+  Items: ["ID","Code","Item","Cost","Selling","Stock","Updated"],
+  Customers: ["ID","Name","Phone","Address","Updated"],
+  Sales: ["Invoice","Date","Customer","Items","Subtotal","Discount","Total","Payment Method","Paid","Balance","Status"],
+  Profit: ["Invoice","Date","Customer","Profit"]
+};
+
+function ensureSheet_(ss, name){
+  var sh = ss.getSheetByName(name);
+  if(!sh) sh = ss.insertSheet(name);
+  var headers = HEADERS[name];
+  if(sh.getLastRow() === 0){
+    sh.getRange(1,1,1,headers.length).setValues([headers]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function ensureAll_(ss){
+  Object.keys(HEADERS).forEach(function(n){ ensureSheet_(ss, n); });
+}
+function setupMrDilPOS(){
+  ensureAll_(SpreadsheetApp.getActiveSpreadsheet());
+}
+function findRow_(sh, colIndex, value){
+  if(sh.getLastRow() &lt; 2) return -1;
+  var vals = sh.getRange(2, colIndex, sh.getLastRow()-1, 1).getValues();
+  for(var i=0;i&lt;vals.length;i++){ if(String(vals[i][0]) === String(value)) return i+2; }
+  return -1;
+}
+function upsert_(ss, sheetName, keyCol, key, row){
+  var sh = ensureSheet_(ss, sheetName);
+  var r = findRow_(sh, keyCol, key);
+  if(r &gt; 0) sh.getRange(r,1,1,row.length).setValues([row]);
+  else sh.appendRow(row);
+}
+function deleteByKey_(ss, sheetName, keyCol, key){
+  var sh = ensureSheet_(ss, sheetName);
+  var r = findRow_(sh, keyCol, key);
+  if(r &gt; 0) sh.deleteRow(r);
+}
+function doGet(){
+  ensureAll_(SpreadsheetApp.getActiveSpreadsheet());
+  return ContentService.createTextOutput(JSON.stringify({ok:true, service:"Mr Dil POS Auto Sync"})).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e){
+  try{
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    ensureAll_(ss);
+    var data = JSON.parse(e.postData.contents || "{}");
+    var action = data.action || "";
+    var now = new Date().toISOString();
+    if(action === "ping"){
+      // connection test only — tabs are ensured above
+    } else if(action === "item_upsert" &amp;&amp; data.item){
+      var it = data.item;
+      upsert_(ss, "Items", 1, it.id, [it.id, it.code||"", it.name||"", Number(it.cost||0), Number(it.price||0), Number(it.stock||0), now]);
+    } else if(action === "item_delete" &amp;&amp; data.id){
+      deleteByKey_(ss, "Items", 1, data.id);
+    } else if(action === "customer_upsert" &amp;&amp; data.customer){
+      var c = data.customer;
+      upsert_(ss, "Customers", 1, c.id, [c.id, c.name||"", c.phone||"", c.addr||"", now]);
+    } else if(action === "customer_delete" &amp;&amp; data.id){
+      deleteByKey_(ss, "Customers", 1, data.id);
+    } else if(action === "sale" &amp;&amp; data.invoice){
+      var inv = data.invoice;
+      var itemsText = (inv.lines||[]).map(function(l){ return l.name + " x" + l.qty; }).join(", ");
+      upsert_(ss, "Sales", 1, inv.no, [inv.no, inv.date||now, inv.customer||"Walk-in customer", itemsText, Number(inv.sub||0), Number(inv.disc||0), Number(inv.total||0), inv.payMethod||"Cash", Number(inv.paid!=null?inv.paid:inv.total||0), Number(inv.balance||0), inv.status||"Paid"]);
+      upsert_(ss, "Profit", 1, inv.no, [inv.no, inv.date||now, inv.customer||"Walk-in customer", Number(inv.profit||0)]);
+      // Stock in Items is updated by the item_upsert calls the POS sends right after a sale (absolute stock values).
+    } else if(action === "sync_all"){
+      (data.items||[]).forEach(function(it){ upsert_(ss, "Items", 1, it.id, [it.id, it.code||"", it.name||"", Number(it.cost||0), Number(it.price||0), Number(it.stock||0), now]); });
+      (data.customers||[]).forEach(function(c){ upsert_(ss, "Customers", 1, c.id, [c.id, c.name||"", c.phone||"", c.addr||"", now]); });
+      (data.sales||[]).forEach(function(inv){
+        var itemsText2 = (inv.lines||[]).map(function(l){ return l.name + " x" + l.qty; }).join(", ");
+        upsert_(ss, "Sales", 1, inv.no, [inv.no, inv.date||now, inv.customer||"Walk-in customer", itemsText2, Number(inv.sub||0), Number(inv.disc||0), Number(inv.total||0), inv.payMethod||"Cash", Number(inv.paid!=null?inv.paid:inv.total||0), Number(inv.balance||0), inv.status||"Paid"]);
+        upsert_(ss, "Profit", 1, inv.no, [inv.no, inv.date||now, inv.customer||"Walk-in customer", Number(inv.profit||0)]);
+      });
+    } else {
+      return ContentService.createTextOutput(JSON.stringify({ok:false, error:"Unknown action: " + action})).setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ok:true, action:action, at:now})).setMimeType(ContentService.MimeType.JSON);
+  } catch(err){
+    return ContentService.createTextOutput(JSON.stringify({ok:false, error:String(err)})).setMimeType(ContentService.MimeType.JSON);
+  }
+}</div>
+        </div>
+        <div class="card mt">
+          <h2>How this public version works</h2>
+          <p class="sub" style="margin-bottom:6px">• <b>Anyone with the link</b> can open it in a browser and run their own shop — their items, customers and bills are theirs alone.</p>
+          <p class="sub" style="margin-bottom:6px">• <b>Auto-sync to Google Sheet:</b> once your Web App URL is pasted above, every item, customer and sale writes to your Sheet automatically — Items, Customers, Sales and Profit tabs — with sync status and last sync time shown above. No CSV step is needed. CSV / JSON downloads are still available as an extra backup.</p>
+          <p class="sub" style="margin-bottom:6px">• <b>This session's data</b> lives in this browser tab until it syncs. If sync shows an error, check the Web App URL and tap <b>Sync all now</b> to push everything again — sync uses upsert by ID / invoice number, so pushing again does not create duplicates.</p>
+          <p class="sub" style="margin-bottom:6px">• <b>Payments &amp; credit:</b> checkout takes Cash, Cheque, Cash + Cheque split (cheque number / bank / date optional), or Credit — full credit or part-paid. Credit balances sit on the invoice in the Invoices tab; record instalments there and the balance drops until the bill is Paid. Payment method, paid amount, balance and status sync to the Sales tab.</p>
+          <p class="sub" style="margin-bottom:6px">• <b>Invoice PDF:</b> after checkout, and on every invoice in the Invoices tab, tap <b>Download PDF / PDF</b> to save the bill as a PDF.</p>
+          <p class="sub" style="margin-bottom:0">• <b>No VAT anywhere</b> — not on bills, invoices or profit. Profit is simply selling price minus cost price.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Public POS — set it up with your own shop, Sheet and WhatsApp. With auto-sync on, your Sheet updates on every item, customer and sale.</footer>
+</div>
+
+<div class="modal" id="invModal"><div class="sheet"><div id="invModalBody"></div><div class="flex mt"><button class="btn btn-primary" onclick="downloadInvoicePDF(state.lastInvoiceNo)">⬇ Download PDF</button><button class="btn btn-dark" id="invModalPayBtn" style="display:none" onclick="closeModal();openPayModal(state.lastInvoiceNo)">Add payment</button><button class="btn btn-ghost" onclick="copyInvoice()">Copy invoice text</button><button class="btn btn-ghost" onclick="closeModal()">Close</button></div></div></div>
+
+<div class="modal" id="payModal"><div class="sheet">
+  <h2 style="margin-top:0">Record a payment</h2>
+  <p class="sub" id="payModalInfo">—</p>
+  <input type="hidden" id="payForInvoice">
+  <div><label for="payAmt">Amount paid (Rs.) *</label><input id="payAmt" type="number" min="0" placeholder="0"></div>
+  <div style="margin-top:10px"><label for="payInstalMethod">Payment method</label>
+    <select id="payInstalMethod" onchange="toggleInstalCheque()"><option value="Cash">Cash</option><option value="Cheque">Cheque</option><option value="Cash + Cheque">Cash + Cheque</option></select>
+  </div>
+  <div id="instalChequeBox" style="display:none;margin-top:10px">
+    <p class="sub">Cheque details — all optional.</p>
+    <div class="row3">
+      <div><label>Cheque no. (optional)</label><input id="payChequeNo" placeholder="e.g. 012345"></div>
+      <div><label>Bank (optional)</label><input id="payChequeBank" placeholder="e.g. BOC"></div>
+      <div><label>Cheque date (optional)</label><input id="payChequeDate" type="date"></div>
+    </div>
+  </div>
+  <div class="flex mt"><button class="btn btn-primary" onclick="recordPayment()">Save payment</button><button class="btn btn-ghost" onclick="closePayModal()">Cancel</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var state={shop:{name:"My Shop",phone:"",address:"",currency:"Rs."},whatsapp:"",threshold:10,sheet:"",sheetUrl:"",syncStatus:"not-connected",lastSync:null,syncError:"",items:[],customers:[],sales:[],cart:[],reps:[],seq:1,lastInvoiceText:"",lastInvoiceNo:""};
+var syncQueue=[];var syncBusy=false;
+function $(id){return document.getElementById(id)}
+function money(n){return (state.shop.currency||"Rs.")+" "+Number(n||0).toLocaleString("en-US")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+/* ---------- Google Sheet auto-sync (Apps Script Web App) ---------- */
+function renderSync(){
+  var pill=$("pillSync"),st=$("syncStatusText"),lt=$("syncLastText"),pp=$("syncPendingPill"),hint=$("syncHint");
+  var pending=syncQueue.length+(syncBusy?1:0);
+  var lastTxt=state.lastSync?new Date(state.lastSync).toLocaleString():"Never";
+  var label,cls="";
+  if(!state.sheetUrl){label="Sheet: Not connected";cls="";}
+  else if(state.syncStatus==="syncing"){label="Sheet: Syncing…";cls="";}
+  else if(state.syncStatus==="ok"){label="Sheet: Synced ✓";cls="good";}
+  else if(state.syncStatus==="error"){label="Sheet: Sync error";cls="warn";}
+  else{label="Sheet: Connected";cls="good";}
+  if(pill){pill.textContent=label+(pending&&state.sheetUrl?" · "+pending+" pending":"");pill.className="pill"+(cls?" "+cls:"");}
+  if(st){st.textContent=!state.sheetUrl?"Sheet sync: Not connected":(state.syncStatus==="syncing"?"Sheet sync: Syncing…":(state.syncStatus==="error"?"Sheet sync: Error — will need a retry":(state.syncStatus==="ok"?"Sheet sync: Connected — auto-sync on":"Sheet sync: Connected — auto-sync on")));}
+  if(lt){lt.textContent="Last sync: "+lastTxt+(state.syncError?(" · Last error: "+state.syncError):"")+(pending?" · "+pending+" change(s) waiting to sync.":"");}
+  if(pp){pp.style.display=pending?"inline-block":"none";pp.textContent=pending+" pending";}
+  if(hint){hint.textContent=!state.sheetUrl?"Paste your Apps Script Web App URL above to turn on auto-sync. Until then, changes stay in this tab only.":"When connected, adding / editing / deleting an item or customer and every checkout writes to your Sheet automatically in the background — Items, Customers, Sales and Profit tabs.";}
+}
+function queueSync(action,data){
+  if(!state.sheetUrl){state.syncStatus="not-connected";renderSync();return}
+  var payload={action:action};if(data){Object.keys(data).forEach(function(k){payload[k]=data[k]})}
+  syncQueue.push(payload);state.syncStatus="syncing";renderSync();processSyncQueue();
+}
+function processSyncQueue(){
+  if(syncBusy)return;
+  if(!syncQueue.length){renderSync();return}
+  if(!state.sheetUrl){syncQueue=[];renderSync();return}
+  syncBusy=true;state.syncStatus="syncing";renderSync();
+  var payload=syncQueue[0];
+  // Apps Script Web Apps do not return readable CORS responses, so the request is sent
+  // as text/plain with no-cors: reaching the network without throwing = delivered.
+  // Sync is idempotent (upsert by ID / invoice number), so a retry never duplicates rows.
+  fetch(state.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),redirect:"follow"})
+    .then(function(){
+      syncQueue.shift();syncBusy=false;state.lastSync=new Date().toISOString();state.syncError="";state.syncStatus=syncQueue.length?"syncing":"ok";renderSync();processSyncQueue();
+    })
+    .catch(function(err){
+      syncQueue.shift();syncBusy=false;state.syncStatus="error";state.syncError=(err&&err.message)?err.message:"Network error — check the Web App URL and your connection.";renderSync();processSyncQueue();
+    });
+}
+function syncItem(item){if(item)queueSync("item_upsert",{item:{id:item.id,code:item.code||"",name:item.name,cost:item.cost,price:item.price,stock:item.stock}})}
+function syncCustomer(cust){if(cust)queueSync("customer_upsert",{customer:{id:cust.id,name:cust.name,phone:cust.phone||"",addr:cust.addr||""}})}
+function syncSale(inv){queueSync("sale",{invoice:inv})}
+function testSyncConnection(){
+  if(!state.sheetUrl){toast("Paste your Apps Script Web App URL first");return}
+  queueSync("ping",{});toast("Testing connection — watch the sync status above. If it stays on error, re-check the URL ends in /exec and access is set to Anyone.");
+}
+function syncAllNow(){
+  if(!state.sheetUrl){toast("Paste your Apps Script Web App URL first — then Sync all can push your data");return}
+  queueSync("sync_all",{items:state.items,customers:state.customers,sales:state.sales});
+  toast("Syncing everything to your Google Sheet — items, customers, sales and profit");
+}
+function go(tab){document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab)});document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active")});$("view-"+tab).classList.add("active");renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+function lowItems(){return state.items.filter(function(i){return i.stock < state.threshold})}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function renderHeader(){
+  $("shopNameDisplay").textContent=state.shop.name||"My Shop";
+  $("avatarLetter").textContent=(state.shop.name||"M").trim().charAt(0).toUpperCase()||"M";
+  $("shopSubDisplay").textContent=state.shop.address?state.shop.address:(state.shop.phone?state.shop.phone:"Set up your shop in My Shop — then start selling");
+  $("pillItems").textContent=state.items.length+" items";
+  $("pillCustomers").textContent=state.customers.length+" customers";
+  var low=lowItems().length;$("pillLow").textContent=low+" low stock";
+  var todaySales=state.sales.filter(function(s){return s.date.slice(0,10)===todayStr()}).reduce(function(a,s){return a+s.total},0);
+  $("pillToday").textContent="Today "+money(todaySales);
+}
+function renderProducts(){
+  var q=($("prodSearch").value||"").toLowerCase();
+  var list=state.items.filter(function(i){return !q||i.name.toLowerCase().indexOf(q)>-1||(i.code||"").toLowerCase().indexOf(q)>-1});
+  $("prodGrid").innerHTML=list.map(function(i){
+    return '<button class="prod" onclick="addToCart(\''+i.id+'\')"><span class="code">'+esc(i.code||"—")+'</span><b>'+esc(i.name)+'</b><div class="price">'+money(i.price)+'</div><div class="stock">Stock: '+i.stock+' '+(i.stock<state.threshold?'<span class="badge badge-low">LOW</span>':'<span class="badge badge-ok">In stock</span>')+'</div></button>';
+  }).join("");
+  $("prodEmpty").style.display=state.items.length?"none":"block";
+}
+function addToCart(id){
+  var item=state.items.find(function(i){return i.id===id}); if(!item)return;
+  if(item.stock<=0){toast("Out of stock: "+item.name);return}
+  var line=state.cart.find(function(l){return l.id===id});
+  if(line){ if(line.qty<item.stock) line.qty++; } else { state.cart.push({id:id,qty:1,price:item.price}); }
+  renderCart();
+}
+function cartTotals(){
+  var sub=0,profit=0;
+  state.cart.forEach(function(l){var it=state.items.find(function(i){return i.id===l.id});if(!it)return;sub+=l.price*l.qty;profit+=(l.price-it.cost)*l.qty;});
+  var disc=Math.min(Number($("discountInput")?$("discountInput").value:0)||0,sub);
+  return {sub:sub,disc:disc,profit:profit-disc,total:sub-disc};
+}
+/* ---------- Payment helpers ---------- */
+function invPaid(inv){return inv.paid!=null?Number(inv.paid):Number(inv.total||0)}
+function invBalance(inv){return inv.balance!=null?Number(inv.balance):Math.max(0,Number(inv.total||0)-invPaid(inv))}
+function invStatus(inv){if(inv.status)return inv.status;return invBalance(inv)<=0?"Paid":(invPaid(inv)>0?"Partially Paid":"Credit")}
+function statusBadge(st){var cls=st==="Paid"?"badge-paid":(String(st).indexOf("Partial")>-1?"badge-partial":"badge-credit");return '<span class="badge '+cls+'">'+esc(st)+'</span>'}
+function chequeFromForm(){return {no:($("chequeNo").value||"").trim(),bank:($("chequeBank").value||"").trim(),date:($("chequeDate").value||"").trim()}}
+function chequeText(ch){if(!ch)return "";var parts=[];if(ch.no)parts.push("Cheque no. "+ch.no);if(ch.bank)parts.push(ch.bank);if(ch.date)parts.push(ch.date);return parts.join(" · ")}
+function setPayMethod(m){
+  $("payMethod").value=m;
+  document.querySelectorAll(".payopt").forEach(function(b){b.classList.toggle("active",b.dataset.pay===m)});
+  $("payCashBox").style.display=m==="Cash"?"block":"none";
+  $("payChequeBox").style.display=m==="Cheque"?"block":"none";
+  $("paySplitBox").style.display=m==="Cash + Cheque"?"block":"none";
+  $("payCreditBox").style.display=m==="Credit"?"block":"none";
+  $("chequeDetailsBox").style.display=(m==="Cheque"||m==="Cash + Cheque")?"block":"none";
+  renderCart();
+}
+function currentPayment(total){
+  var method=$("payMethod")?$("payMethod").value:"Cash";
+  var now=new Date().toISOString();
+  var ch=(method==="Cheque"||method==="Cash + Cheque")?chequeFromForm():null;
+  var rawPaid=0,payments=[];
+  if(method==="Cash"){
+    var v=$("payCashPaid").value; rawPaid=(v===""||v==null)?total:Number(v)||0;
+    var applied=Math.min(rawPaid,total); if(applied>0)payments.push({date:now,method:"Cash",amount:applied});
+  } else if(method==="Cheque"){
+    var v2=$("payChequeAmt").value; rawPaid=(v2===""||v2==null)?total:Number(v2)||0;
+    var applied2=Math.min(rawPaid,total); if(applied2>0)payments.push({date:now,method:"Cheque",amount:applied2,cheque:ch});
+  } else if(method==="Cash + Cheque"){
+    var sc=Number($("paySplitCash").value)||0, sq=Number($("paySplitCheque").value)||0;
+    rawPaid=sc+sq;
+    if(sc>0)payments.push({date:now,method:"Cash",amount:Math.min(sc,total)});
+    if(sq>0)payments.push({date:now,method:"Cheque",amount:sq,cheque:ch});
+    var sumP=payments.reduce(function(a,p){return a+p.amount},0); if(sumP>total){/* cap cheque part display via balance logic below */}
+  } else if(method==="Credit"){
+    rawPaid=Number($("payCreditPaid").value)||0;
+    var applied4=Math.min(rawPaid,total); if(applied4>0)payments.push({date:now,method:"Part payment",amount:applied4});
+  }
+  var paidApplied=payments.reduce(function(a,p){return a+p.amount},0);
+  if(paidApplied>total)paidApplied=total;
+  var balance=Math.max(0,total-paidApplied);
+  var change=Math.max(0,rawPaid-total);
+  var status=balance<=0?"Paid":(paidApplied>0?"Partially Paid":"Credit — Unpaid");
+  if(method==="Credit"&&balance>0&&paidApplied>0)status="Partially Paid — Credit";
+  if(method==="Credit"&&balance>0&&paidApplied===0)status="Credit — Unpaid";
+  return {method:method,rawPaid:rawPaid,paid:paidApplied,balance:balance,change:change,status:status,cheque:ch,payments:payments};
+}
+function renderCart(){
+  var box=$("cartList");
+  box.innerHTML=state.cart.map(function(l,idx){
+    var it=state.items.find(function(i){return i.id===l.id}); if(!it)return "";
+    return '<div class="cartline"><div class="cartline-top"><b>'+esc(it.name)+'</b><button class="btn btn-danger btn-sm" onclick="removeLine('+idx+')">Remove</button></div>'
+    +'<div class="cartinputs"><div><label>Qty (stock '+it.stock+')</label><input type="number" min="1" max="'+it.stock+'" value="'+l.qty+'" onchange="setQty('+idx+',this.value)"></div>'
+    +'<div><label>Price (Rs.)</label><input type="number" min="0" value="'+l.price+'" onchange="setPrice('+idx+',this.value)"></div>'
+    +'<div><label>Amount</label><input value="'+(l.price*l.qty).toLocaleString()+'" disabled></div>'
+    +'<div><label>Profit</label><input value="'+((l.price-it.cost)*l.qty).toLocaleString()+'" disabled></div></div></div>';
+  }).join("");
+  $("cartEmpty").style.display=state.cart.length?"none":"block";
+  var t=cartTotals();
+  $("tSub").textContent=money(t.sub);$("tDisc").textContent="− "+money(t.disc);$("tProfit").textContent=money(t.profit);$("tTotal").textContent=money(t.total);
+  var pay=currentPayment(t.total);
+  $("tPaid").textContent=money(pay.paid);
+  if(pay.balance>0){$("tChangeLabel").textContent="Balance outstanding";$("tChange").textContent=money(pay.balance);}
+  else{$("tChangeLabel").textContent="Change to give";$("tChange").textContent=money(pay.change);}
+  $("tPayStatus").innerHTML=statusBadge(pay.status);
+  $("billMeta").textContent="Next invoice: INV-"+String(state.seq).padStart(3,"0")+" · "+new Date().toLocaleDateString();
+}
+function setQty(i,v){var l=state.cart[i];var it=state.items.find(function(x){return x.id===l.id});l.qty=Math.max(1,Math.min(Number(v)||1,it?it.stock:999));renderCart()}
+function setPrice(i,v){state.cart[i].price=Math.max(0,Number(v)||0);renderCart()}
+function removeLine(i){state.cart.splice(i,1);renderCart()}
+function clearCart(){state.cart=[];$("discountInput").value=0;["payCashPaid","payChequeAmt","paySplitCash","paySplitCheque","payCreditPaid","chequeNo","chequeBank","chequeDate"].forEach(function(id){var el=$(id);if(el)el.value=(id==="payCreditPaid"?"0":"")});renderCart()}
+function checkout(){
+  if(!state.cart.length){toast("Add at least one item to the bill first");return}
+  var t=cartTotals();
+  var pay=currentPayment(t.total);
+  if((pay.method==="Cash + Cheque")&&pay.balance>0){toast("Cash part + cheque part add up to "+money(pay.paid)+" — that is "+money(pay.balance)+" short of the "+money(t.total)+" total. Add the rest, or use Credit if the rest is on credit.");return}
+  if((pay.method==="Cash"||pay.method==="Cheque")&&pay.balance>0){toast("Only "+money(pay.paid)+" was entered against a "+money(t.total)+" bill. Enter the full amount, or use Credit if the rest is on credit.");return}
+  var custSel=$("billCustomer");var custName=custSel.value?custSel.options[custSel.selectedIndex].text:"Walk-in customer";
+  var inv={no:"INV-"+String(state.seq).padStart(3,"0"),date:new Date().toISOString(),customer:custName,lines:state.cart.map(function(l){var it=state.items.find(function(i){return i.id===l.id});return{id:it.id,name:it.name,code:it.code,qty:l.qty,price:l.price,cost:it.cost,amount:l.price*l.qty,profit:(l.price-it.cost)*l.qty}}),sub:t.sub,disc:t.disc,total:t.total,profit:t.profit,payMethod:pay.method,paid:pay.paid,balance:pay.balance,change:pay.change,status:pay.status,cheque:pay.cheque,payments:pay.payments};
+  var affectedItems=[];
+  state.cart.forEach(function(l){var it=state.items.find(function(i){return i.id===l.id});if(it){it.stock=Math.max(0,it.stock-l.qty);affectedItems.push(it);}});
+  state.sales.unshift(inv);state.seq++;
+  // Auto-sync: sale writes Sales + Profit rows, then updated stock writes to Items.
+  if(state.sheetUrl){syncSale(inv);affectedItems.forEach(function(it){syncItem(it);});}
+  clearCart();setPayMethod("Cash");renderAll();showInvoice(inv);
+  var low=lowItems();
+  var payNote=inv.balance>0?(" · "+money(inv.balance)+" on credit — record instalments in Invoices"):" · Paid in full";
+  if(low.length) toast("Invoice "+inv.no+" saved"+payNote+". "+low.length+" item(s) now below "+state.threshold+" — send the WhatsApp alert from Items."); else toast("Invoice "+inv.no+" saved — "+money(inv.total)+payNote+(state.sheetUrl?" · Auto-syncing to your Sheet":""));
+}
+/* ---------- Credit instalments ---------- */
+function toggleInstalCheque(){var m=$("payInstalMethod").value;$("instalChequeBox").style.display=(m==="Cheque"||m==="Cash + Cheque")?"block":"none"}
+function openPayModal(no){
+  var inv=state.sales.find(function(x){return x.no===no}); if(!inv)return;
+  var bal=invBalance(inv); if(bal<=0){toast(no+" is already Paid");return}
+  $("payForInvoice").value=no;
+  $("payModalInfo").innerHTML="<b>"+esc(no)+"</b> · "+esc(inv.customer)+"<br>Total "+money(inv.total)+" · Paid so far "+money(invPaid(inv))+" · <b>Outstanding "+money(bal)+"</b>";
+  $("payAmt").value="";$("payInstalMethod").value="Cash";["payChequeNo","payChequeBank","payChequeDate"].forEach(function(id){$(id).value=""});toggleInstalCheque();
+  $("payModal").classList.add("open");
+}
+function closePayModal(){$("payModal").classList.remove("open")}
+function recordPayment(){
+  var no=$("payForInvoice").value;
+  var inv=state.sales.find(function(x){return x.no===no}); if(!inv)return;
+  var amt=Number($("payAmt").value)||0;
+  var bal=invBalance(inv);
+  if(amt<=0){toast("Type the amount the customer paid");return}
+  if(amt>bal){toast("That is more than the outstanding "+money(bal)+" — type "+money(bal)+" or less");return}
+  var method=$("payInstalMethod").value;
+  var ch=(method==="Cheque"||method==="Cash + Cheque")?{no:($("payChequeNo").value||"").trim(),bank:($("payChequeBank").value||"").trim(),date:($("payChequeDate").value||"").trim()}:null;
+  if(!inv.payments)inv.payments=(invPaid(inv)>0?[{date:inv.date,method:inv.payMethod||"Cash",amount:invPaid(inv),cheque:inv.cheque||null}]:[]);
+  inv.payments.push({date:new Date().toISOString(),method:method,amount:amt,cheque:ch});
+  inv.paid=invPaid(inv)+amt; inv.balance=Math.max(0,Number(inv.total||0)-inv.paid);
+  inv.status=inv.balance<=0?"Paid":"Partially Paid — Credit";
+  closePayModal();renderAll();
+  if(state.sheetUrl)syncSale(inv);
+  showInvoice(inv);
+  toast(inv.balance<=0?(no+" is now Paid in full ✓"):(no+": "+money(amt)+" recorded — "+money(inv.balance)+" still outstanding"));
+}
+function invoiceText(inv){
+  var lines=[state.shop.name||"My Shop", state.shop.address||"", state.shop.phone||"", "Invoice: "+inv.no+"  Date: "+new Date(inv.date).toLocaleString(), "Customer: "+inv.customer, "--------------------------------"];
+  inv.lines.forEach(function(l){lines.push(l.name+"  x"+l.qty+" @ "+money(l.price)+" = "+money(l.amount))});
+  lines.push("--------------------------------","Subtotal: "+money(inv.sub),"Discount: "+money(inv.disc),"TOTAL: "+money(inv.total));
+  lines.push("Payment method: "+(inv.payMethod||"Cash"));
+  if(inv.cheque&&chequeText(inv.cheque))lines.push(chequeText(inv.cheque));
+  lines.push("Paid: "+money(invPaid(inv)),"Balance outstanding: "+money(invBalance(inv)),"Status: "+invStatus(inv));
+  if(inv.payments&&inv.payments.length){lines.push("--- Payments ---");inv.payments.forEach(function(p){lines.push(new Date(p.date).toLocaleDateString()+" · "+p.method+" · "+money(p.amount)+(p.cheque&&chequeText(p.cheque)?" · "+chequeText(p.cheque):""))});}
+  lines.push("No VAT.");
+  return lines.filter(Boolean).join("\n");
+}
+function showInvoice(inv){
+  state.lastInvoiceText=invoiceText(inv);state.lastInvoiceNo=inv.no;
+  var bal=invBalance(inv);
+  var hist=(inv.payments&&inv.payments.length)?("<h3 style='margin:14px 0 4px'>Payments</h3><div class='payhist'>"+inv.payments.map(function(p){return "<div><span>"+new Date(p.date).toLocaleDateString()+" · "+esc(p.method)+(p.cheque&&chequeText(p.cheque)?" · "+esc(chequeText(p.cheque)):"")+"</span><b>"+money(p.amount)+"</b></div>"}).join("")+"</div>"):"";
+  $("invModalBody").innerHTML="<h2 style='margin-bottom:4px'>Invoice "+inv.no+" "+statusBadge(invStatus(inv))+"</h2><p class='sub' style='margin-bottom:10px'>"+esc(inv.customer)+" · "+new Date(inv.date).toLocaleString()+" · "+esc(inv.payMethod||"Cash")+(inv.cheque&&chequeText(inv.cheque)?" · "+esc(chequeText(inv.cheque)):"")+"<br>Paid "+money(invPaid(inv))+" of "+money(inv.total)+(bal>0?" · <b style='color:var(--red)'>"+money(bal)+" outstanding</b>":"")+"</p><div class='codebox'>"+esc(state.lastInvoiceText)+"</div>"+hist+"<p class='sub' style='margin-top:10px'>Download the PDF to save or share this bill. "+(bal>0?"Record instalments from the Invoices tab — the balance drops with each payment until it is Paid.":"")+"</p>";
+  var pb=$("invModalPayBtn"); if(pb)pb.style.display=bal>0?"inline-flex":"none";
+  $("invModal").classList.add("open");
+}
+function closeModal(){$("invModal").classList.remove("open")}
+function copyInvoice(){if(navigator.clipboard)navigator.clipboard.writeText(state.lastInvoiceText);toast("Invoice text copied")}
+/* ---------- Invoice PDF download ---------- */
+function downloadInvoicePDF(no){
+  var inv=(typeof no==="string")?state.sales.find(function(x){return x.no===no}):no;
+  if(!inv){if(state.lastInvoiceNo)inv=state.sales.find(function(x){return x.no===state.lastInvoiceNo});}
+  if(!inv){toast("Open an invoice first, then download its PDF");return}
+  if(!window.jspdf||!window.jspdf.jsPDF){toast("PDF is still loading — wait a second and tap PDF again");return}
+  var cur=(state.shop.currency||"Rs.").trim();
+  var amt=function(n){return cur+" "+Number(n||0).toLocaleString("en-US")};
+  var doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
+  var W=595,M=48,R=W-M;var y=56;
+  doc.setFont("helvetica","bold");doc.setFontSize(20);doc.text(state.shop.name||"My Shop",M,y);y+=20;
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(110,110,110);
+  if(state.shop.address){doc.text(state.shop.address,M,y);y+=14}
+  if(state.shop.phone){doc.text(state.shop.phone,M,y);y+=14}
+  y+=6;doc.setTextColor(20,20,20);doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("Invoice "+inv.no,M,y);
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(new Date(inv.date).toLocaleString(),R,y,{align:"right"});y+=16;
+  doc.text("Customer: "+(inv.customer||"Walk-in customer"),M,y);y+=14;
+  doc.text("Payment: "+(inv.payMethod||"Cash")+"  ·  Status: "+invStatus(inv),M,y);y+=14;
+  if(inv.cheque&&chequeText(inv.cheque)){doc.text(chequeText(inv.cheque),M,y);y+=14}
+  y+=4;doc.setDrawColor(180,180,180);doc.line(M,y,R,y);y+=18;
+  doc.setFont("helvetica","bold");doc.setFontSize(10);
+  doc.text("Item",M,y);doc.text("Qty",360,y,{align:"right"});doc.text("Price",440,y,{align:"right"});doc.text("Amount",R,y,{align:"right"});y+=8;doc.line(M,y,R,y);y+=16;
+  doc.setFont("helvetica","normal");
+  inv.lines.forEach(function(l){
+    if(y>740){doc.addPage();y=56}
+    var nameLines=doc.splitTextToSize(String(l.name||""),280);
+    doc.text(nameLines,M,y);doc.text(String(l.qty),360,y,{align:"right"});doc.text(amt(l.price),440,y,{align:"right"});doc.text(amt(l.amount),R,y,{align:"right"});
+    y+=Math.max(14,nameLines.length*12);
+  });
+  y+=6;doc.line(M,y,R,y);y+=18;
+  var row=function(label,val,bold){doc.setFont("helvetica",bold?"bold":"normal");doc.text(label,380,y);doc.text(val,R,y,{align:"right"});y+=15};
+  row("Subtotal",amt(inv.sub));row("Discount","- "+amt(inv.disc));row("TOTAL",amt(inv.total),true);
+  row("Paid",amt(invPaid(inv)));row("Balance outstanding",amt(invBalance(inv)),invBalance(inv)>0);
+  if(inv.change)row("Change given",amt(inv.change));
+  if(inv.payments&&inv.payments.length){
+    y+=8;doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Payments",M,y);y+=15;doc.setFont("helvetica","normal");doc.setFontSize(10);
+    inv.payments.forEach(function(p){if(y>750){doc.addPage();y=56}doc.text(new Date(p.date).toLocaleDateString()+"  ·  "+p.method+(p.cheque&&chequeText(p.cheque)?"  ·  "+chequeText(p.cheque):""),M,y);doc.text(amt(p.amount),R,y,{align:"right"});y+=14});
+  }
+  y+=14;doc.setFontSize(9);doc.setTextColor(110,110,110);doc.text("No VAT. Thank you for your business.",M,y);
+  doc.save(inv.no+"-invoice.pdf");
+  toast("PDF downloaded — "+inv.no+"-invoice.pdf");
+}
+function renderItems(){
+  $("threshLabel").textContent=state.threshold;$("itemsCount").textContent=state.items.length+" item(s)";
+  $("itemsBody").innerHTML=state.items.map(function(i){
+    return "<tr><td data-l='Code' class='mono'>"+esc(i.code||"—")+"</td><td data-l='Item'><b>"+esc(i.name)+"</b></td><td data-l='Cost'>"+money(i.cost)+"</td><td data-l='Selling'>"+money(i.price)+"</td><td data-l='Stock'>"+i.stock+"</td><td data-l='Status'>"+(i.stock<state.threshold?"<span class='badge badge-low'>LOW STOCK</span>":"<span class='badge badge-ok'>OK</span>")+"</td><td><div class='flex'><button class='btn btn-ghost btn-sm' onclick=\"editItem('"+i.id+"')\">Edit</button><button class='btn btn-danger btn-sm' onclick=\"deleteItem('"+i.id+"')\">Delete</button></div></td></tr>";
+  }).join("");
+  $("itemsEmpty").style.display=state.items.length?"none":"block";
+  var low=lowItems();
+  $("lowList").innerHTML=low.length?low.map(function(i){return "<div style='padding:7px 0;border-bottom:1px solid var(--line)'><b>"+esc(i.name)+"</b> — only <b>"+i.stock+"</b> left</div>"}).join(""):"<p class='sub' style='margin:0'>Nothing is low right now. Anything that drops below "+state.threshold+" will appear here.</p>";
+}
+function saveItem(){
+  var name=$("fName").value.trim();var price=Number($("fPrice").value);var stock=Number($("fStock").value);
+  if(!name||isNaN(price)||isNaN(stock)){toast("Add at least a name, selling price and stock");return}
+  var data={code:$("fCode").value.trim(),name:name,cost:Number($("fCost").value)||0,price:price,stock:stock};
+  var eid=$("itemEditId").value;var savedItem=null;
+  if(eid){var it=state.items.find(function(i){return i.id===eid});Object.assign(it,data);savedItem=it;toast("Item updated: "+name+(state.sheetUrl?" — auto-syncing to Sheet":""))}
+  else{data.id="it"+Date.now();state.items.push(data);savedItem=data;toast("Item added: "+name+(state.sheetUrl?" — auto-syncing to Sheet":""))}
+  if(savedItem) syncItem(savedItem);
+  resetItemForm();renderAll();
+}
+function editItem(id){var i=state.items.find(function(x){return x.id===id});if(!i)return;$("itemEditId").value=id;$("fCode").value=i.code;$("fName").value=i.name;$("fCost").value=i.cost;$("fPrice").value=i.price;$("fStock").value=i.stock;$("itemFormTitle").textContent="Edit item — "+i.name;window.scrollTo({top:0,behavior:"smooth"})}
+function deleteItem(id){state.items=state.items.filter(function(i){return i.id!==id});state.cart=state.cart.filter(function(l){return l.id!==id});queueSync("item_delete",{id:id});renderAll();toast("Item deleted"+(state.sheetUrl?" — auto-syncing to Sheet":""))}
+function resetItemForm(){$("itemEditId").value="";["fCode","fName","fCost","fPrice","fStock"].forEach(function(id){$(id).value=""});$("itemFormTitle").textContent="Add an item"}
+function renderCustomers(){
+  $("custCount").textContent=state.customers.length+" customer(s)";
+  $("custList").innerHTML=state.customers.map(function(c){return "<div style='padding:10px 0;border-bottom:1px solid var(--line)'><b>"+esc(c.name)+"</b><div class='sub' style='margin:0'>"+esc(c.phone||"")+(c.addr?" · "+esc(c.addr):"")+"</div><div class='flex' style='margin-top:6px'><button class='btn btn-ghost btn-sm' onclick=\"editCustomer('"+c.id+"')\">Edit</button><button class='btn btn-danger btn-sm' onclick=\"deleteCustomer('"+c.id+"')\">Delete</button></div></div>"}).join("");
+  $("custEmpty").style.display=state.customers.length?"none":"block";
+  var sel=$("billCustomer");var cur=sel.value;sel.innerHTML='<option value="">Walk-in customer</option>'+state.customers.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>'}).join("");sel.value=cur;
+}
+function saveCustomer(){var n=$("cName").value.trim();if(!n){toast("Add a customer name");return}var eid=$("custEditId").value;var d={name:n,phone:$("cPhone").value.trim(),addr:$("cAddr").value.trim()};var savedCust=null;if(eid){var ex=state.customers.find(function(c){return c.id===eid});Object.assign(ex,d);savedCust=ex}else{d.id="cu"+Date.now();state.customers.push(d);savedCust=d}if(savedCust)syncCustomer(savedCust);resetCustForm();renderAll();toast("Customer saved: "+n+(state.sheetUrl?" — auto-syncing to Sheet":""))}
+function editCustomer(id){var c=state.customers.find(function(x){return x.id===id});$("custEditId").value=id;$("cName").value=c.name;$("cPhone").value=c.phone;$("cAddr").value=c.addr}
+function deleteCustomer(id){state.customers=state.customers.filter(function(c){return c.id!==id});queueSync("customer_delete",{id:id});renderAll();toast("Customer deleted"+(state.sheetUrl?" — auto-syncing to Sheet":""))}
+function resetCustForm(){$("custEditId").value="";["cName","cPhone","cAddr"].forEach(function(id){$(id).value=""})}
+function renderInvoices(){
+  $("invList").innerHTML=state.sales.map(function(s){
+    var bal=invBalance(s),paid=invPaid(s),st=invStatus(s);
+    var payLine=(s.payMethod||"Cash")+(s.cheque&&chequeText(s.cheque)?" · "+esc(chequeText(s.cheque)):"")+" · Paid "+money(paid)+(bal>0?" · <b style='color:var(--red)'>Outstanding "+money(bal)+"</b>":"");
+    var hist=(s.payments&&s.payments.length>1)?("<div class='payhist'>"+s.payments.map(function(p){return "<div><span>"+new Date(p.date).toLocaleDateString()+" · "+esc(p.method)+"</span><span>"+money(p.amount)+"</span></div>"}).join("")+"</div>"):"";
+    return "<div style='padding:12px 0;border-bottom:1px solid var(--line)'><div class='flex' style='justify-content:space-between'><b>"+s.no+" — "+esc(s.customer)+"</b><span>"+statusBadge(st)+" <b>"+money(s.total)+"</b></span></div><div class='sub' style='margin:2px 0'>"+new Date(s.date).toLocaleString()+" · Profit "+money(s.profit)+" · "+s.lines.length+" line(s)<br>"+payLine+"</div>"+hist+"<div class='flex'><button class='btn btn-ghost btn-sm' onclick='viewInvoice(\""+s.no+"\")'>View invoice</button><button class='btn btn-ghost btn-sm' onclick='downloadInvoicePDF(\""+s.no+"\")'>⬇ PDF</button>"+(bal>0?"<button class='btn btn-primary btn-sm' onclick='openPayModal(\""+s.no+"\")'>Add payment — "+money(bal)+" due</button>":"")+"</div></div>"
+  }).join("");
+  $("invEmpty").style.display=state.sales.length?"none":"block";
+  $("dashRecent").innerHTML=state.sales.length?state.sales.slice(0,5).map(function(s){return "<div style='padding:8px 0;border-bottom:1px solid var(--line)'><b>"+s.no+"</b> · "+esc(s.customer)+" — <b>"+money(s.total)+"</b> "+statusBadge(invStatus(s))+"<div class='sub' style='margin:0'>"+new Date(s.date).toLocaleString()+" · "+esc(s.payMethod||"Cash")+(invBalance(s)>0?" · "+money(invBalance(s))+" outstanding":"")+"</div></div>"}).join(""):"<p class='sub'>No sales yet. Your latest invoices will appear here.</p>";
+}
+function viewInvoice(no){var s=state.sales.find(function(x){return x.no===no});if(s)showInvoice(s)}
+function renderDashboard(){
+  var total=state.sales.reduce(function(a,s){return a+s.total},0);var profit=state.sales.reduce(function(a,s){return a+s.profit},0);
+  $("stSales").textContent=money(total);$("stSalesN").textContent=state.sales.length+" invoices";
+  $("stProfit").textContent=money(profit);$("stItems").textContent=state.items.length;
+  $("stStockVal").textContent="Stock value "+money(state.items.reduce(function(a,i){return a+i.cost*i.stock},0));
+  $("stThresh").textContent=state.threshold;$("stLow").textContent=lowItems().length;
+  var low=lowItems();
+  $("dashLow").innerHTML=low.length?low.map(function(i){return "<div style='padding:7px 0;border-bottom:1px solid var(--line)'><b>"+esc(i.name)+"</b> — "+i.stock+" left <span class='badge badge-low'>LOW</span></div>"}).join(""):"<p class='sub' style='margin:0'>All stock is at or above "+state.threshold+".</p>";
+  $("waHint").textContent=state.whatsapp?("Alerts will open WhatsApp to "+state.whatsapp):"Add your WhatsApp number in My Shop to send alerts to yourself.";
+  var due=state.sales.filter(function(s){return invBalance(s)>0});
+  var dueTotal=due.reduce(function(a,s){return a+invBalance(s)},0);
+  $("stOutstanding").textContent=money(dueTotal);
+  $("stOutstandingN").textContent=due.length?(due.length+" unpaid / part-paid bill(s) — latest: "+due[0].no+" · "+due[0].customer+" · "+money(invBalance(due[0]))+" due"):"No unpaid credit bills";
+  renderInvoices();
+}
+function sendWhatsAppAlert(){
+  var low=lowItems();
+  if(!low.length){toast("No low-stock items right now — nothing to alert");return}
+  var num=(state.whatsapp||"").replace(/[^0-9]/g,"");
+  var msg="⚠️ Low stock alert — "+(state.shop.name||"My Shop")+"\nThese items are below "+state.threshold+":\n"+low.map(function(i){return "• "+i.name+" — only "+i.stock+" left"}).join("\n");
+  var url="https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+  window.open(url,"_blank");
+  toast(num?"Opening WhatsApp with your low-stock list":"Add your WhatsApp number in My Shop first — opening WhatsApp share anyway");
+}
+function saveShop(){
+  state.shop.name=$("sShopName").value.trim()||"My Shop";state.shop.phone=$("sPhone").value.trim();state.shop.address=$("sAddress").value.trim();state.shop.currency=$("sCurrency").value.trim()||"Rs.";
+  state.whatsapp=$("sWhats").value.trim();var th=Number($("sThresh").value);state.threshold=th>0?th:10;state.sheet=$("sSheet").value.trim();
+  var urlEl=$("sSheetUrl");var newUrl=urlEl?urlEl.value.trim():"";
+  if(newUrl!==state.sheetUrl){state.sheetUrl=newUrl;if(newUrl&&state.syncStatus==="not-connected")state.syncStatus="connected";if(!newUrl)state.syncStatus="not-connected";}
+  var ss=$("sheetStatus");
+  if(ss){ss.textContent=state.sheetUrl?("Auto-sync ON — Web App URL saved for this session. Every item, customer and sale will write to your Sheet automatically. Sheet link: "+(state.sheet?state.sheet.slice(0,50):"not set (only needed for the Open button)")):(state.sheet?("Sheet linked for opening: "+state.sheet.slice(0,60)+" — auto-sync is OFF until you paste the Apps Script Web App URL above."):"No Sheet connected yet. Paste your Sheet link and your Apps Script Web App URL above to turn on auto-sync.");}
+  renderAll();
+}
+function sheetIdFrom(v){var m=String(v).match(/\/d\/([a-zA-Z0-9-_]+)/);return m?m[1]:v.trim()}
+function openSheet(){if(!state.sheet){toast("Paste your Google Sheet ID or link first");return}window.open("https://docs.google.com/spreadsheets/d/"+sheetIdFrom(state.sheet),"_blank")}
+function copyScript(){var t=$("scriptBox").textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);toast("Apps Script copied — paste it in your Sheet under Extensions → Apps Script")}
+function repCheckIn(){
+  var done=function(pos){
+    var label=pos?("Lat "+pos.coords.latitude.toFixed(5)+", Lng "+pos.coords.longitude.toFixed(5)):"Location not shared (permission off)";
+    state.reps.unshift({when:new Date().toISOString(),where:label});renderReps();toast("Checked in — "+label);
+  };
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(done,function(){done(null)},{timeout:8000})}else{done(null)}
+}
+function renderReps(){
+  $("repStatus").textContent=state.reps.length?("Last check-in: "+new Date(state.reps[0].when).toLocaleString()):"No check-in yet";
+  $("repList").innerHTML=state.reps.slice(0,6).map(function(r){return "<div style='padding:8px 0;border-bottom:1px solid var(--line)'><b>📍 "+esc(r.where)+"</b><div class='sub' style='margin:0'>"+new Date(r.when).toLocaleString()+"</div></div>"}).join("");
+}
+function downloadFile(name,content,type){var b=new Blob([content],{type:type||"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function csvEsc(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+function downloadCSV(kind){
+  if(kind==="items"){downloadFile("items.csv","Code,Item,Cost,Selling,Stock\n"+state.items.map(function(i){return [i.code,i.name,i.cost,i.price,i.stock].map(csvEsc).join(",")}).join("\n"),"text/csv")}
+  if(kind==="sales"){downloadFile("sales.csv","Invoice,Date,Customer,Total,Profit,Payment Method,Paid,Balance,Status\n"+state.sales.map(function(s){return [s.no,s.date,s.customer,s.total,s.profit,s.payMethod||"Cash",invPaid(s),invBalance(s),invStatus(s)].map(csvEsc).join(",")}).join("\n"),"text/csv")}
+  if(kind==="profit"){downloadFile("profit.csv","Invoice,Date,Profit\n"+state.sales.map(function(s){return [s.no,s.date,s.profit].map(csvEsc).join(",")}).join("\n"),"text/csv")}
+  toast("Downloaded "+kind+".csv — extra backup only; your Sheet already auto-syncs when connected");
+}
+function downloadBackup(){downloadFile("pos-backup.json",JSON.stringify({shop:state.shop,items:state.items,customers:state.customers,sales:state.sales},null,2),"application/json");toast("Backup downloaded — keep it in your Google Drive / Sheet folder")}
+function askPreset(q){$("askInput").value=q;askBot()}
+function botAnswer(qRaw){
+  var q=qRaw.toLowerCase();
+  if(!state.items.length && !state.sales.length) return "There's no data yet — add items in the Items tab and complete a bill in Sell, then ask me again and I'll answer from your real numbers.";
+  if(q.indexOf("highest")>-1||q.indexOf("best sell")>-1||q.indexOf("most sold")>-1||q.indexOf("top item")>-1){
+    if(!state.sales.length) return "No sales yet, so there's no best-selling item yet. Complete your first bill and ask again.";
+    var agg={};state.sales.forEach(function(s){s.lines.forEach(function(l){agg[l.name]=(agg[l.name]||0)+l.amount})});
+    var top=Object.keys(agg).sort(function(a,b){return agg[b]-agg[a]})[0];
+    return "Your highest-sales item is "+top+" — "+money(agg[top])+" in sales so far.";
+  }
+  if(q.indexOf("low")>-1||q.indexOf("stock")>-1){
+    var low=lowItems(); if(!low.length) return "Nothing is low — every item is at or above "+state.threshold+" in stock.";
+    return "Low stock (below "+state.threshold+"): "+low.map(function(i){return i.name+" ("+i.stock+" left)"}).join(", ")+". Use the WhatsApp alert button in Items to send this list.";
+  }
+  if(q.indexOf("profit")>-1){
+    if(q.indexOf("today")>-1){var tp=state.sales.filter(function(s){return s.date.slice(0,10)===todayStr()}).reduce(function(a,s){return a+s.profit},0);return "Today's profit is "+money(tp)+" (no VAT included)."}
+    return "Your total profit so far is "+money(state.sales.reduce(function(a,s){return a+s.profit},0))+" across "+state.sales.length+" invoice(s).";
+  }
+  if(q.indexOf("customer")>-1){
+    if(!state.sales.length) return "No sales yet, so there's no top customer yet.";
+    var agg2={};state.sales.forEach(function(s){agg2[s.customer]=(agg2[s.customer]||0)+s.total});
+    var top2=Object.keys(agg2).sort(function(a,b){return agg2[b]-agg2[a]})[0];
+    return "Your top customer is "+top2+" — "+money(agg2[top2])+" in purchases.";
+  }
+  if(q.indexOf("credit")>-1||q.indexOf("outstanding")>-1||q.indexOf("unpaid")>-1||q.indexOf("owe")>-1||q.indexOf("balance")>-1){
+    var due2=state.sales.filter(function(s){return invBalance(s)>0});
+    if(!due2.length) return "No credit is outstanding — every invoice is Paid in full.";
+    return "Outstanding credit is "+money(due2.reduce(function(a,s){return a+invBalance(s)},0))+" across "+due2.length+" bill(s): "+due2.map(function(s){return s.no+" ("+s.customer+", "+money(invBalance(s))+" due)"}).join(", ")+". Record instalments from the Invoices tab.";
+  }
+  if(q.indexOf("total sales")>-1||q.indexOf("sales")>-1){return "Total sales so far: "+money(state.sales.reduce(function(a,s){return a+s.total},0))+" from "+state.sales.length+" invoice(s). Today's sales: "+money(state.sales.filter(function(s){return s.date.slice(0,10)===todayStr()}).reduce(function(a,s){return a+s.total},0))+"." }
+  if(q.indexOf("how many items")>-1||q.indexOf("items")>-1){return "You have "+state.items.length+" item(s) in your Items list, worth "+money(state.items.reduce(function(a,i){return a+i.cost*i.stock},0))+" at cost."}
+  return "I can answer: highest-sales item, today's profit, total profit, low-stock items, top customer, total sales, outstanding credit, and how many items you have. Try one of the buttons above.";
+}
+function askBot(){
+  var q=$("askInput").value.trim(); if(!q)return;
+  var log=$("chatLog");
+  log.innerHTML+='<div class="msg me">'+esc(q)+'</div><div class="msg bot">'+esc(botAnswer(q))+'</div>';
+  $("askInput").value="";log.scrollTop=log.scrollHeight;
+}
+function renderAll(){renderHeader();renderProducts();renderCart();renderItems();renderCustomers();renderDashboard();renderReps();renderSync()}
+renderAll();
+</script>
+</body>
+</html>
